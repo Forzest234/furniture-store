@@ -1,0 +1,114 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+}
+
+.button:hover {
+    -fx-opacity: 0.9;
+}
+
+.text-field, .password-field {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #ddd;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #4CAF50;
+}
+
+.combo-box {
+    -fx-background-radius: 5;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.product-card {
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-padding: 12;
+}
+
+.product-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);
+    -fx-cursor: hand;
+}
+
+.wishlist-btn {
+    -fx-background-color: transparent;
+    -fx-font-size: 20px;
+    -fx-cursor: hand;
+}
+
+.wishlist-btn:hover {
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.rating-star {
+    -fx-text-fill: #FFD700;
+    -fx-font-size: 14px;
+}
+
+.review-card {
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 5;
+    -fx-background-color: #f9f9f9;
+    -fx-padding: 10;
+}
+
+.tab-pane .tab {
+    -fx-pref-width: 120px;
+    -fx-min-width: 100px;
+    -fx-padding: 8 15;
+}
+
+.tab-pane .tab:selected {
+    -fx-padding: 8 15;
+}
+
+.tab-pane .tab-label {
+    -fx-font-size: 13px;
+}
+
+.tab-pane {
+    -fx-tab-min-width: 100px;
+    -fx-tab-max-width: 150px;
+}
+
+/* Стили для кнопок свернуть/закрыть */
+.button-close {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+
+.button-close:hover {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+.button-minimize {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+}
+
+.button-minimize:hover {
+    -fx-background-color: #7f8c8d;
+    -fx-text-fill: white;
+}
