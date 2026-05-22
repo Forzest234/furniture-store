@@ -58,11 +58,10 @@ public class ReviewService {
         updates.put("updated_at", System.currentTimeMillis());
 
         Review updated = databaseService.update("reviews", reviewId, updates, Review.class);
-
         if (updated != null) {
+            // fix: обновление рейтинга после редактирования отзыва
             updateProductRating(updated.getProductId());
         }
-
         return updated;
     }
 
