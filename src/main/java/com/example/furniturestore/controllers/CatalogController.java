@@ -188,6 +188,7 @@ public class CatalogController {
         compareCountLabel.setText(String.valueOf(compareProducts.size()));
         compareBtn.setText("Сравнить (" + compareProducts.size() + ")");
         // fix: кнопка активна только при >=2 товарах
+
         compareBtn.setDisable(compareProducts.size() < 2);
 
         comparePreviewContainer.getChildren().clear();
