@@ -392,6 +392,13 @@ public class CartController {
             order.setTotalAmount(cartManager.getTotal());
             order.setDeliveryAddress(address);
             order.setPhone(getRawPhoneNumber(phone));
+            String rawPhone = getRawPhoneNumber(phone);
+// fix: проверка длины телефона (11 цифр)
+            if (rawPhone.length() != 11) {
+                showError("Введите полный номер телефона (11 цифр)");
+                return;
+            }
+            order.setPhone(rawPhone);
 
             List<CartItem> itemsCopy = new ArrayList<>();
             for (CartItem item : cartManager.getCartItems()) {
