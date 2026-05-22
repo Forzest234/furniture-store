@@ -173,7 +173,8 @@ public class CatalogController {
         compareBtn = new Button("Сравнить (" + compareProducts.size() + ")");
         compareBtn.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-padding: 6 16; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;");
         compareBtn.setOnAction(e -> showCompareDialog());
-        compareBtn.setDisable(true);
+        // fix: кнопка активна только при >=2 товарах
+        compareBtn.setDisable(compareProducts.size() < 2);
 
         Button clearCompareBtn = new Button("Очистить");
         clearCompareBtn.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 6 16; -fx-background-radius: 5; -fx-cursor: hand;");
@@ -214,6 +215,7 @@ public class CatalogController {
 
     private void addToCompare(Product product) {
         if (compareProducts.contains(product)) {
+            // fix: предотвращение дублирования
             showMessage("Товар уже добавлен в сравнение");
             return;
         }
@@ -649,6 +651,7 @@ public class CatalogController {
                 double minPrice = Double.parseDouble(minPriceText);
                 filtered.removeIf(p -> p.getPrice() < minPrice);
             } catch (NumberFormatException e) {
+                // fix: обработка нечислового ввода цены
             }
         }
 
