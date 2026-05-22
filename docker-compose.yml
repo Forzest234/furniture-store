@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: furniture_store_db
+    environment:
+      POSTGRES_DB: furniture_store
+      POSTGRES_USER: furniture_admin
+      POSTGRES_PASSWORD: 12345678
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d
+    networks:
+      - furniture_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: furniture_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@furniture.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - furniture_network
+
+volumes:
+  postgres_data:
+
+networks:
+  furniture_network:
+    driver: bridge
